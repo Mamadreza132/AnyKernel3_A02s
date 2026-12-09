@@ -1,14 +1,13 @@
-# NOCTURNE AnyKernel3 — SDM450
+# NOCTURNE AnyKernel3 — SDM450 Galaxy A02s
 
-Device-specific AnyKernel3 installer for the NOCTURNE kernel targeting Samsung Galaxy M11 and Galaxy A11 variants based on Snapdragon 450.
+Device-specific AnyKernel3 installer for the NOCTURNE kernel targeting Samsung Galaxy A02s (a02q) variant based on Snapdragon 450.
 
 ## Target device identifiers
 
 The installer checks these product identifiers:
 
-- `m11q`
-- `m11`
-- `a11q`
+- `a02q`
+- `sdm450`
 
 Compatibility still depends on the exact phone variant, firmware, boot image format, and testing on the target device.
 
@@ -28,7 +27,7 @@ The upstream build workflow clones this repository at build time and packages th
 
 Place the compiled kernel image (and any required DTB/DTBO or modules) in the AnyKernel3 staging directory and package it with the standard AnyKernel3 tools. The NOCTURNE GitHub Actions workflow uses the `AnyKernel3` packing method and leaves module packaging disabled by default.
 
-Do not flash an untested build without a known-good boot image and a recovery method available. A successful build does not guarantee that every M11/A11 variant will boot.
+Do not flash an untested build without a known-good boot image and a recovery method available. A successful build does not guarantee that every A02s variant will boot.
 
 ## Credits and license
 
