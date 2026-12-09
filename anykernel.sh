@@ -12,8 +12,6 @@ do.cleanup=1
 do.cleanuponabort=0
 device.name1=a02q
 device.name2=sdm450
-device.name3=m11q
-device.name4=a11q
 supported.versions=
 supported.patchlevels=
 supported.vendorpatchlevels=
@@ -27,7 +25,7 @@ set_perm_recursive 0 0 755 644 $RAMDISK/*;
 set_perm_recursive 0 0 750 750 $RAMDISK/init* $RAMDISK/sbin;
 } # end attributes
 
-# Samsung Galaxy M11 / A11 use a non-A/B boot partition.
+# Samsung Galaxy A02s (a02q) uses a non-A/B boot partition.
 BLOCK=boot;
 IS_SLOT_DEVICE=0;
 RAMDISK_COMPRESSION=auto;
