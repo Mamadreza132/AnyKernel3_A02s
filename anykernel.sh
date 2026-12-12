@@ -28,9 +28,14 @@ set_perm_recursive 0 0 750 750 $RAMDISK/init* $RAMDISK/sbin;
 
 # boot shell variables
 # The Galaxy A02s (a02q) is A-only with a plain "boot" partition, so these are set
-# explicitly instead of "auto": auto exists for universal zips and also considers
-# init_boot/ramdisk partitions and A/B slots, which do not apply here.
-BLOCK=boot;
+# explicitly instead of "auto" (auto exists for universal zips and also considers
+# init_boot/ramdisk partitions and A/B slots, which do not apply here).
+# BLOCK is the boot partition's absolute path, as TWRP's own recovery.fstab lists it.
+# The two fallbacks only matter if another recovery names it differently; "boot" lets
+# AnyKernel3 search the by-name directories itself.
+BLOCK=/dev/block/bootdevice/by-name/boot;
+[ -e "$BLOCK" ] || BLOCK=/dev/block/by-name/boot;
+[ -e "$BLOCK" ] || BLOCK=boot;
 IS_SLOT_DEVICE=0;
 RAMDISK_COMPRESSION=auto;
 PATCH_VBMETA_FLAG=auto;
